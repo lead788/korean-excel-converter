@@ -1,0 +1,52 @@
+{
+  "name": "korean-excel-converter",
+  "version": "1.0.0",
+  "description": "JSON 데이터를 엑셀 파일로, base64 문자열을 이미지 파일로 바꾸는 Node.js 라이브러리 | Convert JSON data to an Excel file and base64 strings to image files.",
+  "keywords": [
+    "korean",
+    "korea",
+    "json-to-excel",
+    "base64-to-image",
+    "file-converter",
+    "엑셀변환",
+    "JSON엑셀",
+    "base64이미지",
+    "파일변환",
+    "엑셀다운로드",
+    "apick"
+  ],
+  "license": "MIT",
+  "author": "APICK (https://apick.app)",
+  "homepage": "https://apick.app/dev_guide/json_to_excel?utm_source=npm&utm_medium=lib&utm_campaign=korean-excel-converter",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lead788/korean-excel-converter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lead788/korean-excel-converter/issues"
+  },
+  "main": "./src/index.cjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "sideEffects": false
+}
