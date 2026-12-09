@@ -1,6 +1,6 @@
 {
   "name": "korean-excel-converter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "JSON 데이터를 엑셀 파일로, base64 문자열을 이미지 파일로 바꾸는 Node.js 라이브러리 | Convert JSON data to an Excel file and base64 strings to image files.",
   "keywords": [
     "korean",
