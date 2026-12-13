@@ -2,15 +2,44 @@
 
 [![npm](https://img.shields.io/npm/v/korean-excel-converter.svg)](https://www.npmjs.com/package/korean-excel-converter) [![license](https://img.shields.io/npm/l/korean-excel-converter.svg)](LICENSE)
 
-**JSON 데이터를 엑셀 파일로, base64 문자열을 이미지 파일로 바꾸는 Node.js 라이브러리.** Convert JSON data to an Excel file and base64 strings to image files.
+**JSON 데이터를 엑셀 파일로, base64 문자열을 이미지 파일로 바꾸는 Node.js 라이브러리.**
+
+**Convert JSON data to an Excel file and base64 strings to image files.**
 
 의존성 없음 · Node.js 18+ · TypeScript 타입 포함 · ESM/CommonJS 지원
 
-[에이픽 사이트](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter) · [인증키 발급](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter) · [개발가이드](https://apick.app/dev_guide/json_to_excel?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter) · [REST 연동 가이드](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter) · [전체 API](https://apick.app/all_products_list?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter)
+Zero dependencies · Node.js 18+ · TypeScript types included · ESM and CommonJS
+
+[에이픽 사이트 Site](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter) · [인증키 발급 Get a key](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter) · [개발가이드 Guide](https://apick.app/dev_guide/json_to_excel?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter) · [REST 연동 가이드 REST guide](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter) · [전체 API All APIs](https://apick.app/all_products_list?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter)
 
 > 이 기능은 [에이픽(APICK)](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter)의 일부입니다. **인증키 하나로 계좌·신분증·사업자·등기·차량·부동산·택배·OCR·AI 생성까지 에이픽의 모든 API를 그대로 쓸 수 있습니다.**
+>
+> This is one feature of [APICK](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter). **One API key gives you every APICK API — account and ID checks, business and corporate data, registry, vehicles, real estate, parcel tracking, OCR and AI generation.**
 
-## 30초 시작
+## 개요 / Overview
+
+`korean-excel-converter`는 에이픽(APICK) REST API 중 **JSON·base64 변환(엑셀·이미지)** 기능을 Node.js 에서 바로 호출하도록 감싼 의존성 없는 클라이언트입니다. JSON 데이터를 엑셀 파일로, base64 문자열을 이미지 파일로 바꾸는 Node.js 라이브러리.
+
+- 제공 함수 2개: `jsonToExcel()`, `base64ToImage()`.
+- 대표 함수 `jsonToExcel()` — JSON 데이터 엑셀 변환 (필수 입력: `data_list`).
+- 요청과 응답은 JSON 입니다. 인증키는 `APICK_API_KEY` 환경변수 또는 `{ apiKey }` 옵션으로 넘깁니다.
+- 요금이 차감되지 않는 `{ test: true }` 체험 호출과, 요금 없는 오류 응답을 제공합니다.
+
+`korean-excel-converter` is a zero-dependency Node.js client for the **JSON to Excel and base64 to image converter** feature of the APICK REST API. Convert JSON data to an Excel file and base64 strings to image files.
+
+- 2 functions: `jsonToExcel()`, `base64ToImage()`.
+- Main function `jsonToExcel()` — JSON data to Excel conversion (required input: `data_list`).
+- Requests and responses are JSON. Pass the API key with the `APICK_API_KEY` environment variable or the `{ apiKey }` option.
+- A free `{ test: true }` mode returns a fixed sample response without charging points; error responses are never charged.
+
+| 함수 Function | 하는 일 | What it does | 요금 Price |
+| --- | --- | --- | --- |
+| `jsonToExcel()` | JSON 데이터 엑셀 변환 | JSON data to Excel conversion | 10P |
+| `base64ToImage()` | base64 이미지 변환 | Base64 to image conversion | 10P |
+
+요금은 실제 호출 기준으로 차감되며 오류 응답은 차감되지 않습니다. / Points are charged per successful call; error responses are free. 자세한 단가는 [개발가이드](https://apick.app/dev_guide/json_to_excel?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter)에 있습니다. / Full pricing is in the [developer guide](https://apick.app/dev_guide/json_to_excel?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter).
+
+## 30초 시작 / Quick start
 
 ```bash
 npm install korean-excel-converter
@@ -20,15 +49,16 @@ npm install korean-excel-converter
 const { jsonToExcel } = require('korean-excel-converter');
 
 // 인증키는 APICK_API_KEY 환경변수 또는 { apiKey } 옵션으로 전달합니다.
+// Pass the API key via the APICK_API_KEY environment variable or the { apiKey } option.
 const result = await jsonToExcel({ data_list: 'sample-data_list' });
 console.log(result.data);
 ```
 
-## 에이픽 인증키 발급받기
+## 에이픽 인증키 발급받기 / Get an APICK API key
 
-1. [에이픽 사이트](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter)에서 회원가입합니다. 승인·심사·계약은 없고, 가입하면 무료 포인트가 지급됩니다.
-2. 로그인한 뒤 [마이페이지](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter)의 내 정보에서 API 인증키를 발급받아 복사합니다.
-3. 터미널에서 환경변수로 등록합니다. 코드에는 키를 직접 적지 않는 것을 권장합니다.
+1. [에이픽 사이트](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter)에서 회원가입합니다. 승인·심사·계약은 없고, 가입하면 무료 포인트가 지급됩니다. / Sign up at [APICK](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter). No approval or contract is needed, and free points are granted on sign-up.
+2. 로그인한 뒤 [마이페이지](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter)의 내 정보에서 API 인증키를 발급받아 복사합니다. / After logging in, copy your API key from [My page](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter).
+3. 환경변수로 등록합니다. 코드에는 키를 직접 적지 않는 것을 권장합니다. / Store it in an environment variable instead of hard-coding it.
 
 ```bash
 # macOS / Linux
@@ -38,22 +68,25 @@ export APICK_API_KEY=YOUR_API_KEY
 $env:APICK_API_KEY = "YOUR_API_KEY"
 ```
 
-같은 인증키로 이 패키지뿐 아니라 에이픽의 모든 API를 쓸 수 있습니다. 시작 방법은 [시작하기 가이드](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter)에서 자세히 볼 수 있습니다.
+같은 인증키로 이 패키지뿐 아니라 에이픽의 모든 API를 쓸 수 있습니다. / The same key works for every APICK API. [시작하기 가이드 Getting started](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter)
 
-## 먼저 요금 없이 체험하기
+## 먼저 요금 없이 체험하기 / Try it for free first
 
-1. [에이픽](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter)에 가입하고 인증키를 발급받습니다. 가입하면 무료 포인트가 지급됩니다.
-2. `{ test: true }` 옵션을 주면 요금이 차감되지 않는 고정 응답으로 연동을 확인할 수 있습니다. 응답 값은 형식 확인용 예시이며 실제 조회 결과가 아닙니다.
+`{ test: true }` 옵션(또는 REST 주소 끝의 `/test`)을 주면 포인트가 차감되지 않는 고정 응답으로 연동을 확인할 수 있습니다. 응답 값은 형식 확인용 예시이며 실제 조회 결과가 아닙니다. / With `{ test: true }` (or `/test` at the end of a REST path) you get a fixed sample response and no points are charged. The values are format examples, not real lookup results.
 
 ```js
 await jsonToExcel({ data_list: 'sample-data_list' }, { test: true });
 ```
 
-## REST API 로 직접 호출하기 (RESTful 연동 가이드)
+```bash
+node -e "require('korean-excel-converter').jsonToExcel({'data_list':'sample-data_list'}, { test: true }).then(console.log)"
+```
 
-라이브러리 없이 어떤 언어에서든 HTTP 로 호출할 수 있습니다. 요청 주소는 `https://apick.app` 이고, 인증은 `Authorization: Bearer <인증키>` 헤더로 합니다. 주소 끝에 `/test` 를 붙이면 요금 없이 응답 형식을 확인할 수 있습니다.
+## REST API 로 직접 호출하기 / Call the REST API directly
 
-**JSON 데이터 엑셀 변환** — 요금 없이 먼저 확인(`/test`):
+라이브러리 없이 어떤 언어에서든 HTTP 로 호출할 수 있습니다. 요청 주소는 `https://apick.app`, 인증은 `Authorization: Bearer <인증키>` 헤더입니다. / You can call it from any language over HTTP. Base URL `https://apick.app`, authentication via the `Authorization: Bearer <API key>` header.
+
+**JSON 데이터 엑셀 변환 / JSON data to Excel conversion** — 요금 없이 먼저 확인(`/test`) / free check first (`/test`):
 
 ```bash
 curl -X POST https://apick.app/rest/json_to_excel/test \
@@ -62,7 +95,7 @@ curl -X POST https://apick.app/rest/json_to_excel/test \
   -d '{"data_list":"sample-data_list"}'
 ```
 
-실제 호출은 같은 요청에서 주소의 `/test` 만 빼면 됩니다:
+실제 호출은 같은 요청에서 주소의 `/test` 만 빼면 됩니다. / For a real call, drop `/test` from the URL:
 
 ```bash
 curl -X POST https://apick.app/rest/json_to_excel \
@@ -71,89 +104,114 @@ curl -X POST https://apick.app/rest/json_to_excel \
   -d '{"data_list":"sample-data_list"}'
 ```
 
-- 성공하면 JSON(또는 PDF 파일)이 오고, 오류는 HTTP 상태와 `error` 정보로 옵니다. 오류 응답은 요금이 차감되지 않습니다.
-- 모든 입력값·응답 예시·오류 코드는 [JSON 데이터 엑셀 변환 개발가이드](https://apick.app/dev_guide/json_to_excel?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter)에 있습니다.
+- 성공하면 JSON(또는 PDF 파일)이 오고, 오류는 HTTP 상태와 `error` 정보로 옵니다. 오류 응답은 요금이 차감되지 않습니다. / Success returns JSON (or a PDF file); errors return an HTTP status and `error` details, and are not charged.
+- 모든 입력값·응답 예시·오류 코드는 [JSON 데이터 엑셀 변환 개발가이드](https://apick.app/dev_guide/json_to_excel?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter)에 있습니다. / Every input, response example and error code is in the [developer guide](https://apick.app/dev_guide/json_to_excel?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter).
 
-## 라이브러리로 바로 호출하기
+## 사용법 / Usage
 
-먼저 `npm install korean-excel-converter` 를 한 뒤 한 줄로 응답을 확인해 볼 수 있습니다(Node.js 18+).
+함수마다 호출 방법, 입력값(한국어·영어 설명), 응답 샘플, 응답 필드, 오류를 정리했습니다. / For each function: how to call it, inputs (Korean and English descriptions), a sample response, response fields and errors.
 
-```bash
-node -e "require('korean-excel-converter').jsonToExcel({'data_list':'sample-data_list'}, { test: true }).then(console.log)"
-```
+### `jsonToExcel(input, options?)` — JSON 데이터 엑셀 변환 / JSON data to Excel conversion
 
-코드에서는 인증키를 환경변수(`APICK_API_KEY`)로 두면 옵션 없이 바로 호출됩니다.
+- **하는 일 / Purpose**: JSON 데이터 엑셀 변환 / JSON data to Excel conversion. REST `POST /rest/json_to_excel`, 10P / 10 P.
+- **필수 입력 / Required input**: `data_list`.
+
+호출 예 / Example call:
 
 ```js
 const { jsonToExcel } = require('korean-excel-converter');
-
 const result = await jsonToExcel({ data_list: 'sample-data_list' });
 console.log(result);
 ```
 
-## 제공 함수
+**입력값 / Parameters**
 
-| 함수 | 설명 | 판매가 |
-| --- | --- | --- |
-| `jsonToExcel()` | JSON 데이터 엑셀 변환 | 10P |
-| `base64ToImage()` | base64 이미지 변환 | 10P |
+| 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
+| --- | --- | --- | --- | --- |
+| `data_list` | string | 필수 / Required | 변환할 데이터 목록. 객체 배열 또는 2차원 배열 (2차원 배열은 모든 행의 열 개수가 같아야 함) | List of data to convert. Array of objects or 2D array (for a 2D array, all rows must have the same number of columns) |
+| `sheet_name` | string | 선택 / Optional | 엑셀 시트 이름 | Excel sheet name |
 
-요금은 실제 호출 기준으로 차감되며 오류 응답은 차감되지 않습니다. 자세한 단가와 규칙은 개발가이드를 확인하세요.
+**응답 / Response** — 이 함수는 JSON 본문 또는 파일(PDF·이미지 등)을 돌려줍니다. 항목별 응답 예시는 개발가이드를 참고하세요. / This function returns a JSON body or a file (PDF, image, etc.). See the developer guide for response examples.
 
-### `jsonToExcel(input, options?)` — JSON 데이터 엑셀 변환
+**응답 필드 / Response fields** (주요 항목 / main fields)
 
-| 파라미터 | 타입 | 필수 | 설명 |
+| 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data_list` | string | 필수 | 변환할 데이터 목록. 객체 배열 또는 2차원 배열 (2차원 배열은 모든 행의 열 개수가 같아야 함) |
-| `sheet_name` | string | 선택 | 엑셀 시트 이름 |
+| `success` | integer | 1이면 파일 생성에 성공한 것입니다. | 1 means the file was created successfully. |
+| `cost` | integer | 이번 요청에서 차감된 포인트입니다(셀 수 × 셀당 요금). | Points charged for this request (number of cells × fee per cell). |
+| `ms` | integer | 처리 시간(밀리초)입니다. | Processing time (milliseconds). |
 
-오류 응답(요금 차감 없음):
+**오류 응답(요금 차감 없음) / Error responses (not charged)**
 
-| HTTP | `error.code` | 메시지 |
+| HTTP | `error.code` | 메시지 Message |
 | --- | --- | --- |
 | 400 | - | 입력 항목을 확인해 주세요. |
 | 424 | - | 요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요. |
 
-### `base64ToImage(input, options?)` — base64 이미지 변환
+### `base64ToImage(input, options?)` — base64 이미지 변환 / Base64 to image conversion
 
-| 파라미터 | 타입 | 필수 | 설명 |
+- **하는 일 / Purpose**: base64 이미지 변환 / Base64 to image conversion. REST `POST /rest/base64_to_image`, 10P / 10 P.
+- **필수 입력 / Required input**: `base64`.
+
+호출 예 / Example call:
+
+```js
+const { base64ToImage } = require('korean-excel-converter');
+const result = await base64ToImage({ base64: 'sample-base64' });
+console.log(result);
+```
+
+**입력값 / Parameters**
+
+| 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
+| --- | --- | --- | --- | --- |
+| `base64` | string | 필수 / Required | 이미지 base64 문자열 (data:image/타입;base64, 접두어 허용) | Image base64 string (data:image/type;base64, prefix allowed) |
+
+**응답 / Response** — 이 함수는 JSON 본문 또는 파일(PDF·이미지 등)을 돌려줍니다. 항목별 응답 예시는 개발가이드를 참고하세요. / This function returns a JSON body or a file (PDF, image, etc.). See the developer guide for response examples.
+
+**응답 필드 / Response fields** (주요 항목 / main fields)
+
+| 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `base64` | string | 필수 | 이미지 base64 문자열 (data:image/타입;base64, 접두어 허용) |
+| `success` | integer | 1이면 변환에 성공한 것입니다. | 1 means the conversion succeeded. |
+| `cost` | integer | 이번 요청에서 차감된 포인트입니다. | Points deducted for this request. |
+| `ms` | integer | 처리 시간(밀리초)입니다. | Processing time (milliseconds). |
 
-오류 응답(요금 차감 없음):
+**오류 응답(요금 차감 없음) / Error responses (not charged)**
 
-| HTTP | `error.code` | 메시지 |
+| HTTP | `error.code` | 메시지 Message |
 | --- | --- | --- |
 | 400 | - | 입력 항목을 확인해 주세요. |
 | 400 | - | 이미지 형식의 파일을 보내 주세요. |
 
-## 옵션
+## 옵션 / Options
 
 ```js
 { apiKey, test, baseUrl, timeoutMs }
 ```
 
-- `apiKey` — 생략하면 `APICK_API_KEY` 환경변수를 사용합니다.
-- `test` — `true` 이면 요금 없는 고정 응답으로 호출합니다.
-- 실패하면 `ApickError`(`status`, `code`, `message`, `response`)를 던집니다.
+- `apiKey` — 생략하면 `APICK_API_KEY` 환경변수를 사용합니다. / Falls back to the `APICK_API_KEY` environment variable.
+- `test` — `true` 이면 요금 없는 고정 응답으로 호출합니다. / `true` uses the free fixed-response test mode.
+- `baseUrl`, `timeoutMs` — 주소와 제한 시간(밀리초)을 바꿉니다. / Override the base URL and the timeout in milliseconds.
+- 실패하면 `ApickError`(`status`, `code`, `message`, `response`)를 던집니다. / Failures throw `ApickError` (`status`, `code`, `message`, `response`).
 
-## AI 에이전트로 쓰기
+## AI 에이전트로 쓰기 / Use from AI agents
 
-Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npmjs.com/package/apick-mcp)로 에이픽 도구를 바로 쓸 수 있습니다.
+Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npmjs.com/package/apick-mcp)로 에이픽 도구를 바로 쓸 수 있습니다. / MCP clients such as Claude or Cursor can use APICK tools directly through [`apick-mcp`](https://www.npmjs.com/package/apick-mcp).
 
-## 에이픽 하나로 모든 API
+## 에이픽 하나로 모든 API / One key, every API
 
-이 패키지는 에이픽이 제공하는 수많은 API 중 하나입니다. 같은 인증키로 다른 기능을 추가해도 새 계약·새 심사·새 연동 방식이 필요 없습니다.
+이 패키지는 에이픽이 제공하는 수많은 API 중 하나입니다. 같은 인증키로 다른 기능을 추가해도 새 계약·새 심사·새 연동 방식이 필요 없습니다. / This package is one of many APICK APIs. Adding another feature needs no new contract, review or integration style.
 
-- **가입 한 번으로 시작** — 승인·심사·계약 없이 회원가입만으로 바로 연동합니다.
-- **필요한 기능을 그때그때 추가** — 계좌·본인 확인, 사업자·기업 정보, 등기부등본, 차량·부동산, 택배, 주소, 문서 OCR, 음성·이미지·영상 생성까지 모두 같은 인증키와 같은 요청 형식입니다.
-- **쓴 만큼만, 가격은 모두 공개** — 월 고정비 없이 건당 판매가를 먼저 확인하고, 정상 처리된 요청에만 포인트가 차감됩니다.
-- **체험부터 무료로** — `test: true` 옵션은 요금 없이 응답 형식을 확인합니다.
-- **개발자도, 비개발자도** — REST·npm 라이브러리·AI 도구(MCP)로 같은 요금에 연결하고, 개발 없이 사이트에서 바로 쓰는 업무도 있습니다.
+- **가입 한 번으로 시작 / Start with one sign-up** — 승인·심사·계약 없이 회원가입만으로 바로 연동합니다. / No approval or contract.
+- **필요한 기능을 그때그때 추가 / Add features as you need** — 계좌·본인 확인, 사업자·기업 정보, 등기부등본, 차량·부동산, 택배, 주소, 문서 OCR, 음성·이미지·영상 생성까지 같은 인증키와 같은 요청 형식입니다. / Account and identity checks, business data, registry, vehicles, real estate, parcels, addresses, document OCR and voice/image/video generation share one key and one request style.
+- **쓴 만큼만, 가격은 모두 공개 / Pay for what you use** — 월 고정비 없이 건당 판매가를 먼저 확인하고, 정상 처리된 요청에만 포인트가 차감됩니다. / No monthly fee; per-call prices are public and only successful requests are charged.
+- **체험부터 무료로 / Free to try** — `test: true` 옵션은 요금 없이 응답 형식을 확인합니다. / `test: true` shows the response format at no cost.
+- **개발자도, 비개발자도 / For developers and non-developers** — REST·npm 라이브러리·AI 도구(MCP)로 같은 요금에 연결하고, 개발 없이 사이트에서 바로 쓰는 업무도 있습니다. / Connect through REST, npm or MCP at the same price, or use many tasks on the website without coding.
 
-[에이픽에서 전체 API 보기](https://apick.app/all_products_list?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter) · [다른 기능별 패키지 모음](https://github.com/lead788/awesome-korean-api)
+[에이픽에서 전체 API 보기 / Browse all APIs](https://apick.app/all_products_list?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter) · [다른 기능별 패키지 모음 / More packages](https://github.com/lead788/awesome-korean-api)
 
-## 에이픽이 지원하는 전체 상품 (363개)
+## 에이픽이 지원하는 전체 상품 (369개)
 
 에이픽의 모든 상품은 **같은 인증키 하나**로 쓸 수 있습니다. 상품마다 이용 방법은 세 가지입니다.
 
@@ -163,7 +221,7 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 | 통합 SDK [`apick-api`](https://www.npmjs.com/package/apick-api) · AI 도구 [`apick-mcp`](https://www.npmjs.com/package/apick-mcp) | 별도 패키지가 없는 상품을 포함해 **모든 상품**을 쓸 수 있습니다. 코드에서는 `apick-api`, Claude·Cursor 같은 AI 에이전트에서는 `apick-mcp` 를 쓰세요. |
 | REST API | 어떤 언어에서든 HTTP 로 **모든 상품**을 호출합니다. [REST 연동 가이드](https://apick.app/dev_guide/start?utm_source=github&utm_medium=readme&utm_campaign=korean-excel-converter)와 [전체 상품 목록](https://apick.app/all_products_list?utm_source=github&utm_medium=readme&utm_campaign=korean-excel-converter)에서 입력값과 응답을 확인하세요. |
 
-기능별 패키지 113종을 한곳에 모은 목록은 [awesome-korean-api](https://github.com/lead788/awesome-korean-api) 에서도 볼 수 있습니다. 패키지가 없는 상품도 `apick-api`·`apick-mcp`·REST API 로 같은 요금에 쓸 수 있습니다.
+기능별 패키지 112종을 한곳에 모은 목록은 [awesome-korean-api](https://github.com/lead788/awesome-korean-api) 에서도 볼 수 있습니다. 패키지가 없는 상품도 `apick-api`·`apick-mcp`·REST API 로 같은 요금에 쓸 수 있습니다.
 
 <details>
 <summary><b>계좌·본인 확인 (26개)</b></summary>
@@ -180,13 +238,13 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 </details>
 
 <details>
-<summary><b>사업자·기업·입찰 (63개)</b></summary>
+<summary><b>사업자·기업·입찰 (69개)</b></summary>
 
 | 분류 | 기능별 패키지 (npm·GitHub) | 패키지 없이 `apick-api`·`apick-mcp`·REST API 로 쓰는 상품 |
 | --- | --- | --- |
 | 입찰·조달 | [`korean-bid-notice`](https://www.npmjs.com/package/korean-bid-notice) — 입찰 기회 분석, 낙찰 경쟁 분석<br>[`korean-debarred-company`](https://www.npmjs.com/package/korean-debarred-company) — 부정당제재 업체 조회 | - |
 | 기업·공시 | [`korean-corp-disclosure`](https://www.npmjs.com/package/korean-corp-disclosure) — 공시 이벤트 분석, 기업 스냅샷, 재무 건전성 분석<br>[`korean-corp-finance`](https://www.npmjs.com/package/korean-corp-finance) — 기업 재무정보 | - |
-| 부동산 | [`korean-real-estate-trade`](https://www.npmjs.com/package/korean-real-estate-trade) — 매매 시장 분석, 전월세 시장 분석<br>[`korean-public-price`](https://www.npmjs.com/package/korean-public-price) — 공시가격 추이 분석, 상가·오피스텔 기준시가<br>[`korean-land-analysis`](https://www.npmjs.com/package/korean-land-analysis) — 토지 종합 분석, 주소·필지 입지 분석<br>[`korean-building-register`](https://www.npmjs.com/package/korean-building-register) — 건축물대장 조회, 건축물대장 등본 발급 접수<br>[`korean-tax-verify`](https://www.npmjs.com/package/korean-tax-verify) — 등기·증명서 발급확인, 국세 증명서 원본 확인<br>[`korean-court-auction`](https://www.npmjs.com/package/korean-court-auction) — 법원 경매 사건 조회, 법원 경매 목록 검색, 법원 경매 물건 사진, 법원 경매 신규·변경 피드<br>[`korean-court-auction-docs`](https://www.npmjs.com/package/korean-court-auction-docs) — 법원 경매 문서<br>[`korean-building-register-issue`](https://www.npmjs.com/package/korean-building-register-issue) — 건축물대장 초본 발급 접수<br>[`korean-land-register`](https://www.npmjs.com/package/korean-land-register) — 토지(임야)대장 등본 발급 접수<br>[`korean-realestate-registry`](https://www.npmjs.com/package/korean-realestate-registry) — 부동산 등기 검색, 부동산 등기 열람·발급<br>[`korean-corp-registry`](https://www.npmjs.com/package/korean-corp-registry) — 법인 등기 검색, 법인 등기 열람·발급<br>[`korean-registry-watch`](https://www.npmjs.com/package/korean-registry-watch) — 등기 변동 모니터링<br>[`korean-realestate-report`](https://www.npmjs.com/package/korean-realestate-report) — 부동산종합보고서 | - |
+| 부동산 | [`korean-real-estate-trade`](https://www.npmjs.com/package/korean-real-estate-trade) — 매매 시장 분석, 전월세 시장 분석<br>[`korean-public-price`](https://www.npmjs.com/package/korean-public-price) — 공시가격 추이 분석, 상가·오피스텔 기준시가<br>[`korean-land-analysis`](https://www.npmjs.com/package/korean-land-analysis) — 토지 종합 분석, 주소·필지 입지 분석<br>[`korean-building-register`](https://www.npmjs.com/package/korean-building-register) — 건축물대장 조회, 건축물대장 등본 발급 접수<br>[`korean-tax-verify`](https://www.npmjs.com/package/korean-tax-verify) — 등기·증명서 발급확인, 국세 증명서 원본 확인<br>[`korean-court-auction`](https://www.npmjs.com/package/korean-court-auction) — 법원 경매 사건 조회, 법원 경매 목록 검색, 법원 경매 물건 사진, 법원 경매 신규·변경 피드<br>[`korean-court-auction-docs`](https://www.npmjs.com/package/korean-court-auction-docs) — 법원 경매 문서<br>[`korean-building-register-issue`](https://www.npmjs.com/package/korean-building-register-issue) — 건축물대장 초본 발급 접수<br>[`korean-land-register`](https://www.npmjs.com/package/korean-land-register) — 토지(임야)대장 등본 발급 접수<br>[`korean-realestate-registry`](https://www.npmjs.com/package/korean-realestate-registry) — 부동산 등기 검색, 부동산 등기 열람·발급<br>[`korean-corp-registry`](https://www.npmjs.com/package/korean-corp-registry) — 법인 등기 검색, 법인 등기 열람·발급<br>[`korean-registry-watch`](https://www.npmjs.com/package/korean-registry-watch) — 등기 변동 모니터링<br>[`korean-realestate-report`](https://www.npmjs.com/package/korean-realestate-report) — 부동산종합보고서 | 법원 경매 주소 역조회 · 법원 경매 예상 낙찰가 · 법원 경매 지역·용도 통계 · 법원 경매 시세 비교 · 법원 경매 권리관계 요약 · 법원 경매 종합 보고서 |
 | 정보 조회 | [`korean-real-estate-trade`](https://www.npmjs.com/package/korean-real-estate-trade) — 부동산 실거래가 조회 | - |
 | 사업자 | [`korean-biz-detail`](https://www.npmjs.com/package/korean-biz-detail) — 사업자 정보 조회<br>[`korean-biz-search`](https://www.npmjs.com/package/korean-biz-search) — 사업자 통합 검색<br>[`korean-business-search-pro`](https://www.npmjs.com/package/korean-business-search-pro) — 사업자 통합 검색 Pro, 기업 재무·상장사 검색, 벤처기업·투자유치 기업 검색, 공공 입찰 참여 기업 검색, 사업자 통계·시장 분석 API<br>[`korean-business-leads`](https://www.npmjs.com/package/korean-business-leads) — 마케팅 채널 사업자 검색, 휴대폰 번호 보유 사업자 검색, 이메일 보유 사업자 검색<br>[`korean-online-seller-search`](https://www.npmjs.com/package/korean-online-seller-search) — 온라인 셀러·쇼핑몰 사업자 검색<br>[`korean-new-closed-business`](https://www.npmjs.com/package/korean-new-closed-business) — 신설 사업자·법인 검색, 휴·폐업 변동 사업자 검색<br>[`korean-industry-business-search`](https://www.npmjs.com/package/korean-industry-business-search) — 외식·요식업 사업자 검색, 카페·디저트 사업자 검색, 병원·약국·의료기관 검색, 뷰티·미용·헬스 사업자 검색, 교육·학원·교습소 검색, 전국 등록공장·제조업 검색, IT·소프트웨어·스타트업 검색, 건설·건축·인테리어 사업자 검색, 부동산·공인중개사 검색<br>[`korean-business-by-area`](https://www.npmjs.com/package/korean-business-by-area) — 지역별 사업자 검색, 위치 반경 기반 사업자 검색, 근로자수·기업 규모별 검색<br>[`korean-venture-check`](https://www.npmjs.com/package/korean-venture-check) — 벤처기업 정보조회<br>[`korean-ecommerce-registration`](https://www.npmjs.com/package/korean-ecommerce-registration) — 통신판매업 신고 조회 | B2B 영업 리드 패키지 API · 기업 종합 분석 패키지 API · 상권·지역 분석 패키지 API |
 | 라이선스 정보 | - | 라이선스 정보 조회 |
@@ -226,7 +284,7 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 | 금융 | [`korean-crypto-market`](https://www.npmjs.com/package/korean-crypto-market) — 암호화폐 통합 시세·김치프리미엄<br>[`korean-exchange-rate`](https://www.npmjs.com/package/korean-exchange-rate) — 환율 조회(월평균·연평균·일별) | - |
 | 사회보험 | [`korean-employment-cert`](https://www.npmjs.com/package/korean-employment-cert) — 재직·보험료 확인 조회<br>[`korean-pension-history`](https://www.npmjs.com/package/korean-pension-history) — 국민연금 가입내역 조회, 국민연금 경력 이력 조회, 국민연금 연금산정용 가입내역 확인서 조회, 국민연금 일시금 지급내역 조회, 국민연금 개인회생 신청용 확인서 조회, 국민연금 연금소득 원천징수영수증 조회, 국민연금 수급증명서 재 조회<br>[`korean-pension-cert`](https://www.npmjs.com/package/korean-pension-cert) — 국민연금 소득공제용 납부확인서 조회, 국민연금 가입자 가입증명 조회, 국민연금 가입자증명서 조회, 국민연금보험료 납부확인서 조회, 국민연금보험료 미납증명 조회, 국민연금 통합 조회<br>[`korean-insurance-premium-cert`](https://www.npmjs.com/package/korean-insurance-premium-cert) — 국가 건강검진 결과 조회, 사업장 4대 사회보험료 조회, 건강·연금보험료 납부 현황 조회, 건강보험 통합조회· 조회<br>[`korean-pension-certificates`](https://www.npmjs.com/package/korean-pension-certificates) — 국민연금 증명서 통합 조회, 개인회생 국민연금 증빙 통합 조회 | - |
 | 국세 | [`korean-personal-tax-records`](https://www.npmjs.com/package/korean-personal-tax-records) — 금융소득(이자·배당) 조회, 소득자료 확인 조회, 국세 신고내역 조회, 지급명세서 제출내역 조회, 근로소득지급명세서 조회, 국세 신고서 원본 PDF 조회, 소득 통합 조회, 국세 신고·납부 통합 조회<br>[`korean-cash-receipt`](https://www.npmjs.com/package/korean-cash-receipt) — 현금영수증 소득공제 내역 조회, 현금영수증 조회, 현금영수증 취소 조회, 현금영수증 정정 조회, 현금영수증 발급내역 조회<br>[`korean-income-cert`](https://www.npmjs.com/package/korean-income-cert) — 일용·간이·용역 소득내역 조회<br>[`korean-tax-cert`](https://www.npmjs.com/package/korean-tax-cert) — 국세 납부·환급·체납 조회<br>[`korean-business-sales-purchase`](https://www.npmjs.com/package/korean-business-sales-purchase) — 가맹점 매출내역 누계 조회, 사업자 매입내역 누계 조회, 소비자 사용내역 누계 조회, 사업자 매출 조회, 사업자 매입 조회, 사업자 증빙서류 통합 조회<br>[`korean-tax-clearance-cert`](https://www.npmjs.com/package/korean-tax-clearance-cert) — 소득금액증명 조회, 부가가치세 과세표준증명 조회, 표준재무제표증명 조회, 납부내역증명(납세사실증명) 조회, 납세증명서 조회, 폐업사실증명 조회<br>[`korean-pension-certificates`](https://www.npmjs.com/package/korean-pension-certificates) — 연금보험료등 소득세액 공제확인서 조회<br>[`korean-biz-registration-cert`](https://www.npmjs.com/package/korean-biz-registration-cert) — 사업자등록증명 조회<br>[`korean-etax-invoice`](https://www.npmjs.com/package/korean-etax-invoice) — 전자세금계산서 매출내역 조회, 전자세금계산서 매입내역 조회, 전자세금계산서 매출 합계표 조회, 전자세금계산서 매입 합계표 조회, 전자세금계산서 매입·매출 통계 조회, 전자세금계산서 조회, 수정세금계산서 조회, 전자세금계산서 전송 상태 조회<br>[`korean-tax-invoice-partners`](https://www.npmjs.com/package/korean-tax-invoice-partners) — 전자세금계산서 거래처 목록 조회, 전자세금계산서 내품목 목록 조회 | 소득 증빙서류 통합 조회 · 개인 국세 통합 조회 · 사업자 국세 통합 조회 |
-| 증명서 | [`korean-family-cert`](https://www.npmjs.com/package/korean-family-cert) — 기본증명서 조회, 가족관계증명서 조회, 혼인관계증명서 조회, 가족관계 증명서 통합 조회<br>[`korean-family-certificates`](https://www.npmjs.com/package/korean-family-certificates) — 기본증명서 상세 조회, 가족관계증명서 상세 조회, 혼인관계증명서 상세 조회, 입양관계증명서 조회, 입양관계증명서 상세 조회, 친양자입양관계증명서 조회, 친양자입양관계증명서 상세 조회<br>[`korean-insurance-premium-cert`](https://www.npmjs.com/package/korean-insurance-premium-cert) — 건강보험료 납부확인서 조회 | - |
+| 증명서 | [`korean-family-cert`](https://www.npmjs.com/package/korean-family-cert) — 기본증명서 조회, 가족관계증명서 조회, 혼인관계증명서 조회, 가족관계 증명서 통합 조회<br>[`korean-insurance-premium-cert`](https://www.npmjs.com/package/korean-insurance-premium-cert) — 건강보험료 납부확인서 조회 | 기본증명서 상세 조회 · 가족관계증명서 상세 조회 · 혼인관계증명서 상세 조회 · 입양관계증명서 조회 · 입양관계증명서 상세 조회 · 친양자입양관계증명서 조회 · 친양자입양관계증명서 상세 조회 |
 | 운전면허·범칙금 | [`korean-driver-license-check`](https://www.npmjs.com/package/korean-driver-license-check) — 운전면허 조회, 기납 과태료·범칙금 조회, 7년 무사고 조회, 운전·차량 행정 통합 조회 | 운전면허 보유·상태 조회 · 운전면허 정지기간 조회 · 운전면허 결격기간 조회 · 국제운전면허 발급 조회 · 교통 미납과태료 조회 · 교통 기납과태료 조회 · 교통 미납범칙금 조회 · 교통 기납범칙금 조회 · 교통법규 위반 사실확인 요청 조회 · 교통사고 사실확인원 대상 조회 · 교통민원 통합 조회 |
 | 지방세 | [`korean-life-records`](https://www.npmjs.com/package/korean-life-records) — 지방세 납부·환급 조회 | - |
 | 주택금융 | [`korean-housing-finance`](https://www.npmjs.com/package/korean-housing-finance) — 주택담보대출 조회, 주택자금대출 보증료 미환급금 조회, 주택연금 보증잔액 조회, 주택금융 대출진행단계 조회, 모기지론 신청결과 조회, 주택금융 통합 조회 | - |
@@ -275,32 +333,48 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 
 </details>
 
-## 자주 묻는 질문
+## 자주 묻는 질문 / FAQ
 
 **어떻게 동작하나요?**
 
 `jsonToExcel` 에 JSON 배열을 보내면 엑셀 파일을 돌려주고, `base64ToImage` 는 base64 문자열을 이미지 파일로 바꿉니다.
 
+**How does it work?**
+
+Send a JSON array to `jsonToExcel` and it returns an Excel file, and `base64ToImage` converts a base64 string into an image file.
+
 **어떤 상황에 쓰나요?**
 
 리포트 내보내기, 서버에서 만든 이미지 데이터를 파일로 저장할 때 씁니다.
+
+**When is it used?**
+
+Used to export reports and to save server-generated image data as files.
 
 **오류 응답은 요금이 차감되나요?**
 
 아니요. 오류 응답은 요금이 차감되지 않고, 정상 처리된 요청에만 포인트가 차감됩니다.
 
+**Are error responses charged?**
+
+No. Error responses are not charged; points are deducted only for successfully processed requests.
+
 **먼저 요금 없이 연동을 확인할 수 있나요?**
 
 `{ test: true }` 옵션을 주면 요금이 차감되지 않는 고정 응답으로 요청·응답 형식을 확인할 수 있습니다.
 
-## 링크
+**Can I check the integration first without being charged?**
 
-- [개발가이드](https://apick.app/dev_guide/json_to_excel?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter)
-- [에이픽](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter)
-- 통합 SDK(모든 상품): [`apick-api`](https://www.npmjs.com/package/apick-api) · [GitHub](https://github.com/lead788/apick-api)
-- AI 도구(MCP, 모든 상품): [`apick-mcp`](https://www.npmjs.com/package/apick-mcp) · [GitHub](https://github.com/lead788/apick-mcp)
-- 기능별 패키지 전체 모음: [awesome-korean-api](https://github.com/lead788/awesome-korean-api)
+With the `{ test: true }` option, you can check the request and response format using a fixed response that is not charged.
 
-## 라이선스
+## 링크 / Links
+
+- [개발가이드 Developer guide](https://apick.app/dev_guide/json_to_excel?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter)
+- [에이픽 APICK](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-excel-converter)
+- 통합 SDK(모든 상품) / Unified SDK: [`apick-api`](https://www.npmjs.com/package/apick-api) · [GitHub](https://github.com/lead788/apick-api)
+- AI 도구(MCP, 모든 상품) / MCP tools: [`apick-mcp`](https://www.npmjs.com/package/apick-mcp) · [GitHub](https://github.com/lead788/apick-mcp)
+- 기능별 패키지 전체 모음 / All feature packages: [awesome-korean-api](https://github.com/lead788/awesome-korean-api)
+
+## 라이선스 / License
 
 MIT
